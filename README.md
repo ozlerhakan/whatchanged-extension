@@ -72,6 +72,10 @@ On the live official site this matches 388 of 389 changed blocks for 9.11.0 and 
 
 `./export.sh <old> <new>` regenerates the data for a release pair (for example `./export.sh 10.0.0 10.1.0`). It needs Docker; the build that produces the data lives in `pipeline/`. `tools/match.js <segment>` re-runs the matching test against the live site.
 
+## License
+
+[MIT](LICENSE). The licence covers this extension and its build pipeline, not the Apache Solr Reference Guide itself, which remains under the Apache License 2.0.
+
 ## Disclaimer
 
 This is an unofficial project. It is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation. Apache Solr, Solr and the Solr logo are trademarks of the Apache Software Foundation. The extension does not copy or redistribute the Reference Guide; it only adds highlights to the official pages in your browser.
