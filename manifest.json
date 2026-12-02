@@ -3,7 +3,8 @@
   "name": "What Changed for Apache Solr docs",
   "version": "0.1.0",
   "description": "Highlights what is new or updated in the Apache Solr Reference Guide since the previous release, with links to the Jira tickets. Unofficial; not affiliated with the Apache Software Foundation.",
-  "action": { "default_popup": "popup.html", "default_title": "What changed in the Solr docs" },
+  "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "What changed in the Solr docs", "default_icon": { "16": "icons/icon-16.png", "48": "icons/icon-48.png" } },
   "content_scripts": [
     {
       "matches": ["https://solr.apache.org/guide/solr/*"],
