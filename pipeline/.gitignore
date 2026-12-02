@@ -1,0 +1,5 @@
+solr/
+node_modules/
+build/
+.cache/
+changes.tsv

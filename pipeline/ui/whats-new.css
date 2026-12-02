@@ -1,0 +1,116 @@
+:root {
+  --chg-new-bg: #f8e7d8;
+  --chg-new-bar: #c9703f;
+  --chg-upd-bg: #f6efdc;
+  --chg-upd-bar: #c2a058;
+}
+
+.doc .chg-new,
+.doc p:has(> i.chg-m-new),
+.doc dt:has(> i.chg-m-new) {
+  background: var(--chg-new-bg);
+  box-shadow: -0.5rem 0 0 var(--chg-new-bg), -0.8rem 0 0 var(--chg-new-bar);
+}
+
+.doc .chg-upd,
+.doc p:has(> i.chg-m-upd),
+.doc dt:has(> i.chg-m-upd) {
+  background: var(--chg-upd-bg);
+  box-shadow: -0.5rem 0 0 var(--chg-upd-bg), -0.8rem 0 0 var(--chg-upd-bar);
+}
+
+.doc :is(.listingblock, .literalblock).chg-new :is(pre, code),
+.doc .chg-new :is(th, td),
+.doc :is(th, td):has(> p > i.chg-m-new, > i.chg-m-new) {
+  background: var(--chg-new-bg);
+}
+
+.doc :is(.listingblock, .literalblock).chg-upd :is(pre, code),
+.doc .chg-upd :is(th, td),
+.doc :is(th, td):has(> p > i.chg-m-upd, > i.chg-m-upd) {
+  background: var(--chg-upd-bg);
+}
+
+.doc :is(.chg-new, .chg-upd) :is(.chg-new, .chg-upd, p, dt) {
+  box-shadow: none;
+}
+
+.doc :is(th, td) > p:has(> i[class^="chg-m-"]) {
+  background: none;
+  box-shadow: none;
+}
+
+.doc .chg-sect-new > :is(h2, h3, h4, h5, h6)::after,
+.doc .chg-sect-upd > :is(h2, h3, h4, h5, h6)::after,
+.chg-badge {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0.1em 0.5em;
+  border-radius: 0.75em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: #4a3324;
+}
+
+.doc .chg-sect-new > :is(h2, h3, h4, h5, h6)::after {
+  content: "New since " var(--chg-base);
+  background: var(--chg-new-bg);
+  border: 1px solid var(--chg-new-bar);
+}
+
+.doc .chg-sect-upd > :is(h2, h3, h4, h5, h6)::after {
+  content: "Updated since " var(--chg-base);
+  background: var(--chg-upd-bg);
+  border: 1px solid var(--chg-upd-bar);
+}
+
+.doc .chg-note {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #7a5540;
+}
+
+.doc div.chg-note {
+  margin: 1rem 0 0 -0.8rem;
+}
+
+.doc div.chg-note + * {
+  margin-top: 0.2rem;
+}
+
+.doc div.chg-page {
+  margin: 1rem 0 0;
+  padding: 0.4rem 0.75rem;
+  background: var(--chg-new-bg);
+  border-left: 0.3rem solid var(--chg-new-bar);
+}
+
+.doc div.chg-page + * {
+  margin-top: 1rem;
+}
+
+.doc span.chg-note {
+  margin-left: 0.5em;
+  white-space: nowrap;
+}
+
+.doc .chg-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.chg-badge-new {
+  background: var(--chg-new-bg);
+  border: 1px solid var(--chg-new-bar);
+}
+
+.chg-badge-updated {
+  background: var(--chg-upd-bg);
+  border: 1px solid var(--chg-upd-bar);
+}

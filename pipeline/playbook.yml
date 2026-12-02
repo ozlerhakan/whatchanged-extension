@@ -1,0 +1,39 @@
+site:
+  title: Apache Solr Reference Guide (unofficial)
+content:
+  sources:
+  - url: ./solr
+    branches: ~
+    tags: whatsnew
+    start_path: solr/solr-ref-guide
+ui:
+  bundle:
+    url: https://nightlies.apache.org/solr/solr-reference-guide-ui-bundle/ui-bundle.zip
+    snapshot: true
+  supplemental_files:
+  - path: js/vendor/tabs.js
+    contents: ./node_modules/@asciidoctor/tabs/dist/js/tabs.js
+  - path: css/whats-new.css
+    contents: ./ui/whats-new.css
+  - path: partials/head-meta.hbs
+    contents: |
+      <link rel="stylesheet" href="{{{uiRootPath}}}/css/whats-new.css">
+      <style>:root { --chg-base: "{{page.attributes.chg-base}}"; }</style>
+asciidoc:
+  sourcemap: true
+  attributes:
+    stem: ''
+  extensions:
+  - '@djencks/asciidoctor-mathjax'
+  - '@asciidoctor/tabs'
+  - ./highlight.js
+antora:
+  extensions:
+  - require: '@antora/lunr-extension'
+    index_latest_only: true
+  - ./whats-new.js
+runtime:
+  cache_dir: ./.cache/antora
+output:
+  clean: true
+  dir: ./build/site
